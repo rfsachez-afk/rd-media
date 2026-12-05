@@ -19,11 +19,13 @@ def universo_sec(user_agent: str) -> list[str]:
     return sorted({f["ticker"].replace(".", "-") for f in filas if f.get("exchange") in validos and f.get("ticker")})
 
 
-def velas_diarias(tickers: list[str], lote: int = 150, periodo: str = "18mo") -> dict[str, pd.DataFrame]:
+def velas_diarias(tickers: list[str], lote: int = 150, periodo: str = "18mo",
+                  desde: str | None = None) -> dict[str, pd.DataFrame]:
     salida: dict[str, pd.DataFrame] = {}
+    rango = {"start": desde} if desde else {"period": periodo}
     for i in range(0, len(tickers), lote):
         grupo = tickers[i:i + lote]
-        df = yf.download(grupo, period=periodo, interval="1d", group_by="ticker", auto_adjust=True,
+        df = yf.download(grupo, **rango, interval="1d", group_by="ticker", auto_adjust=True,
                          threads=True, progress=False)
         if df.empty:
             continue

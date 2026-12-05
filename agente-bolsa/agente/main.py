@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -55,6 +56,7 @@ def correr(enviar: bool, limite_universo: int | None) -> None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows console defaults to cp1252
     p = argparse.ArgumentParser(description="Agente de análisis de acciones de EE. UU.")
     p.add_argument("--telegram", action="store_true", help="enviar las fichas a Telegram")
     p.add_argument("--limite", type=int, help="revisar solo las primeras N acciones (para probar)")
