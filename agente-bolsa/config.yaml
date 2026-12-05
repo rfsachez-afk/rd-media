@@ -1,0 +1,26 @@
+universo:
+  fuente: sec            # sec = todas las acciones listadas en EE. UU. (SEC); lista = solo las de "lista"
+  lista: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, JPM, XOM, AMD]
+  lote: 150              # tickers por descarga
+
+filtros:
+  precio_min: 5
+  precio_max: 1000
+  volumen_medio_min: 1000000      # acciones/día, promedio 20 días
+  valor_negociado_min: 20000000   # USD/día, promedio 20 días
+  sobre_sma50: true
+  sobre_sma200: true
+  atr_pct_max: 6.0                # volatilidad diaria máxima (% del precio)
+  excluir_resultados_en_dias: 5   # descarta si presenta resultados en los próximos N días
+
+ranking:
+  max_resultados: 10
+  pesos:
+    fuerza_63d: 0.5       # rendimiento 3 meses
+    fuerza_21d: 0.3       # rendimiento 1 mes
+    cerca_maximo: 0.2     # cercanía al máximo de 52 semanas
+
+operacion:
+  riesgo_usd: 50          # pérdida máxima por operación si toca el stop
+  stop_atr: 1.5           # stop = entrada - 1.5 x ATR
+  objetivo_r: 2.0         # objetivo = 2 veces el riesgo
